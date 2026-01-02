@@ -17,7 +17,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["fonts/*.ttf", "src/index.css"],
+      "resources": ["fonts/*", "src/index.css"],
       "matches": ["<all_urls>"]
     }
   ],

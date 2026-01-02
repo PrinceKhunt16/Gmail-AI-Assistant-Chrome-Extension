@@ -2,6 +2,24 @@ import { createRoot } from 'react-dom/client';
 import React, { StrictMode } from 'react';
 import Content from './content/Content.jsx';
 
+const injectFont = () => {
+  const styleNode = document.createElement("style");
+  styleNode.textContent = `
+    @font-face {
+      font-family: 'AdobeClean';
+      src: url(${chrome.runtime.getURL("/fonts/AdobeClean.ttf")}) format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    
+    #gmail-ai-assistant-container,
+    #gmail-ai-assistant-container * {
+      font-family: 'AdobeClean', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    }
+  `;
+  document.head.appendChild(styleNode);
+};
+
 let isInjected = false;
 
 const injectGmailAssistant = () => {
@@ -29,6 +47,8 @@ const injectGmailAssistant = () => {
     } else {
         targetElement.appendChild(container);
     }
+
+    injectFont();
     
     createRoot(container).render(
       <StrictMode>
