@@ -303,7 +303,7 @@ Return ONLY the corrected text. No explanations, comments, or alternatives.`
       }
     });
 
-    chrome.storage.local.get(["commonMessages"], (result) => {
+    chrome.storage.sync.get(["commonMessages"], (result) => {
       if (result.commonMessages) {
         setMessages(result.commonMessages);
       }
@@ -465,7 +465,7 @@ You can mention:
                         </div>
                       )}
                       {!hasSelectedText && (
-                         <div className="selected-text-banner">
+                        <div className="selected-text-banner">
                           <AlertCircle className="icon" />
                           <span>Select the specific text from mail which you want to check for grammer mistakes.</span>
                         </div>
