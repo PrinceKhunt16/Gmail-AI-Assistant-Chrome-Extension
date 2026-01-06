@@ -1,33 +1,38 @@
 import React, { useState, useEffect } from 'react'
-import { Settings, Key, Save, Check } from 'lucide-react'
+import { Settings } from 'lucide-react'
 import './App.css'
 
 const Popup = () => {
   const [apiKey, setApiKey] = useState('')
   const [saved, setSaved] = useState(false)
+  const [message, setMessage] = useState('')
 
   useEffect(() => {
-    chrome.storage.local.get(["apiKey"], (result) => {
+    chrome.storage.local.get(['apiKey'], (result) => {
       if (result.apiKey) {
-        setSaved(true);
+        setApiKey(result.apiKey)
+        setSaved(true)
       }
-    });
-  }, []);
+    })
+  }, [])
 
-  const handleChange = (event) => {
-    setApiKey(event.target.value);
-  };
+  const handleChange = (e) => {
+    setApiKey(e.target.value)
+    setSaved(false)
+    setMessage('')
+  }
 
   const saveApiKey = () => {
-    if (apiKey.trim() === "") {
-      setMessage("Please enter a valid API key.");
-      return;
+    if (!apiKey.trim()) {
+      setMessage('Please enter a valid API key.')
+      return
     }
 
     chrome.storage.local.set({ apiKey }, () => {
-      setMessage("API Key saved successfully! 🎉");
-    });
-  };
+      setSaved(true)
+      setMessage('API Key saved successfully! 🎉')
+    })
+  }
 
   return (
     <div className="popup-container">
@@ -39,28 +44,44 @@ const Popup = () => {
       <div className="popup-content">
         <div className="input-group">
           <label htmlFor="apiKey">
-            <Key className="icon" />
+            🔑
             Groq API Key
           </label>
+
           <input
             id="apiKey"
             type="password"
             value={apiKey}
-            onChange={(e) => handleChange(e)}
+            onChange={handleChange}
             placeholder="Enter your Groq API key"
           />
-          <button 
+
+          <button
             onClick={saveApiKey}
             className={`save-btn ${saved ? 'saved' : ''}`}
             disabled={!apiKey.trim()}
           >
-            {saved ? <Check className="icon" /> : <Save className="icon" />}
-            {saved ? 'Saved!' : 'Save'}
+            {saved ? '👍🏻 Already Saved' : '💾 Save Key'}
           </button>
         </div>
-        
+
+        {message && (
+          <div className="info">
+            <p>{message}</p>
+          </div>
+        )}
+
         <div className="info">
-          <p>Get your API key from <a href="https://console.groq.com/" target="_blank" rel="noopener noreferrer">Groq Console</a></p>
+          <p>
+            Get your API key from{' '}
+            <a
+              href="https://console.groq.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Groq Console
+            </a>
+          </p>
         </div>
       </div>
     </div>

@@ -7,23 +7,31 @@
 }
 
 #gmail-ai-assistant-container {
-    /* Scoping variables to the container */
-    --bg: #f7f9fb;
+    --bg: #ffffff;
     --overlay-bg: rgba(0, 0, 0, 0.35);
+
     --modal-bg: #ffffff;
-    --panel-bg: #fafbfc;
+    --panel-bg: #f6f7f9;
     --panel-contrast: #ffffff;
-    --border: #e6eaef;
+
+    --border: #1f293350;
+    /* Dark but not harsh black */
+    --floating-border: #1f293350;
+
+    --text: #0b0f14;
+    /* Slightly softer than pure black */
+    --text-secondary: #4b5563;
     --muted: #6b7280;
-    --text: #0f1724;
-    --accent: #f3f4f6;
+
+    --accent: #e5e7eb;
+
     --button-bg: #f3f4f6;
-    --button-border: #d1d5db;
-    --button-hover: #e2e6ea;
-    --shadow: 0 8px 24px rgba(15, 23, 36, 0.08);
+    --button-border: #1f2933;
+    --button-hover: #e5e7eb;
+
     --floating-bg: #ffffff;
-    --floating-border: #d1d5db;
-    --text-secondary: #7f7f7f;
+
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 
     /* Reset for container and children */
     &,
@@ -171,9 +179,9 @@
     /* Modal */
     .modal {
         background: var(--modal-bg);
-        border: 3px solid var(--border);
+        border: 2px solid black;
         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-        max-width: 80vw;
+        max-width: 70vw;
         width: 100%;
         max-height: 80vh;
         height: 100%;
@@ -224,7 +232,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .close-btn:hover {
@@ -344,7 +352,7 @@
         font-family: 'AdobeClean', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         resize: vertical;
         width: 100%;
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .input-group textarea:focus,
@@ -374,7 +382,7 @@
         transition: all 0.15s;
         margin-top: 8px;
         align-self: flex-start;
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .process-btn:hover:not(:disabled),
@@ -421,7 +429,7 @@
         color: var(--text);
         font-size: 15px;
         font-family: "AdobeClean";
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .error-message .icon {
@@ -455,7 +463,7 @@
         white-space: pre-wrap;
         color: var(--text);
         font-family: "AdobeClean";
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .copy-btn {
@@ -473,7 +481,7 @@
         transition: all 0.15s;
         align-self: flex-start;
         font-family: "AdobeClean";
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .copy-btn:hover {
@@ -542,7 +550,7 @@
         background: var(--panel-contrast);
         transition: border-color 0.15s;
         font-family: 'AdobeClean';
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .message-item:hover {
@@ -571,7 +579,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .delete-btn:hover {
@@ -626,7 +634,7 @@
         margin-bottom: 16px;
         color: var(--text-secondary);
         font-size: 15px;
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .selected-text-banner .icon {
@@ -651,7 +659,7 @@
         cursor: pointer;
         transition: all 0.2s;
         white-space: nowrap;
-        border-radius: 12px;
+        border-radius: 13px;
     }
 
     .import-btn:hover {
